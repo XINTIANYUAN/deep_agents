@@ -27,3 +27,6 @@ frontend/dist/
 
 # Task6 isolated server, environment and experiment data
 .task6-runs/
+
+# Task7 memory, checkpoints and approval experiment data
+.task7-runs/

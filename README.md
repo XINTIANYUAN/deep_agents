@@ -60,6 +60,18 @@
 | [课程反馈](docs/task6/course-feedback.md) | 对第 6、7 章复现和验收方式的建议 |
 | [实验记录](docs/task6/experiment-results.json) | 生命周期与 Skills 的实测检查结果 |
 
+## Task7 长期记忆与人工审批
+
+| 入口 | 内容 |
+| --- | --- |
+| [跨线程记忆实验](examples/task7/memory_lab.py) | CompositeBackend、Store、用户 namespace 与新线程记忆加载 |
+| [人工审批实验](examples/task7/approval_lab.py) | 真实暂停后批准、修改参数、拒绝；支持终端交互 |
+| [学习笔记](docs/task7/learning-notes.md) | 运行方法、记忆说明、审批过程和踩坑复盘 |
+| [学习心得](docs/task7/learning-reflections.md) | 记忆取证、存储边界与审批执行的体会 |
+| [课程反馈](docs/task7/course-feedback.md) | 对第 8、9 章实验和验收设计的建议 |
+| [验收日志](docs/task7/acceptance-log.md) | 两轮对话、隔离对照及三种审批决策的实测记录 |
+| [实验结果](docs/task7/experiment-results.json) | 记忆、审批和 Trace 核对的结构化结论 |
+
 ## 本地运行
 
 先按[学习笔记](docs/task1/learning-notes.md)配置 Python、Node.js、uv 和 `.env`。然后在项目根目录执行：

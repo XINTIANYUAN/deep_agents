@@ -1,0 +1,538 @@
+{
+  "date": "2026-12-03T01:11:58.312122+08:00",
+  "environment": {
+    "deepagents": "0.7.8",
+    "langchain": "1.4.3",
+    "langgraph": "1.2.14",
+    "langchain_openai": "1.6.7",
+    "langsmith": "0.14.4",
+    "model": "qwen3.5:4b",
+    "trace_project": "deepagents-task7"
+  },
+  "memory": {
+    "store": "InMemoryStore",
+    "checkpointer": "InMemorySaver",
+    "memory_path": "/memories/preferences.md",
+    "store_key": "/preferences.md",
+    "namespace": [
+      "task7",
+      "users",
+      "demo-alice",
+      "memories"
+    ],
+    "saved_content": "# 用户偏好\n\n已有偏好：回答先给结论。\n新偏好：代码注释用中文；变量名用英文；示例语言优先 Python。\n",
+    "checks": {
+      "two_distinct_threads_same_user": true,
+      "actual_read_and_edit_in_first_conversation": true,
+      "store_contains_exact_preferences": true,
+      "existing_preference_preserved": true,
+      "composite_strips_route_prefix": true,
+      "memory_not_in_thread_file_channel": true,
+      "new_thread_first_request_has_only_one_human_message": true,
+      "new_thread_prompt_has_no_preference_values": true,
+      "memory_loaded_in_second_system_prompt": true,
+      "second_answer_recalls_preferences": true,
+      "scratch_file_does_not_cross_threads": true,
+      "new_thread_actually_checks_missing_scratch": true,
+      "other_namespace_has_no_file": true,
+      "other_user_loads_no_alice_preferences": true,
+      "other_user_answer_does_not_leak_preferences": true
+    },
+    "conversations": [
+      {
+        "phase": "write",
+        "thread_alias": "memory-thread-1",
+        "user": "demo-alice",
+        "prompt": "记住我的偏好：代码注释用中文；变量名用英文；示例语言优先 Python。\n严格依次操作：1. read_file 读取 /memories/preferences.md；2. edit_file 用已读取的非空文本作为 old_string 追加这些偏好，保留原内容；3. write_file 在 /workspace/session.txt 写入 THREAD_ONLY_TASK7。一次只调用一个工具并等待结果。",
+        "messages": [
+          {
+            "type": "human",
+            "text": "记住我的偏好：代码注释用中文；变量名用英文；示例语言优先 Python。\n严格依次操作：1. read_file 读取 /memories/preferences.md；2. edit_file 用已读取的非空文本作为 old_string 追加这些偏好，保留原内容；3. write_file 在 /workspace/session.txt 写入 THREAD_ONLY_TASK7。一次只调用一个工具并等待结果。"
+          },
+          {
+            "type": "ai",
+            "text": "",
+            "tool_calls": [
+              {
+                "name": "read_file",
+                "args": {
+                  "file_path": "/memories/preferences.md"
+                }
+              }
+            ]
+          },
+          {
+            "type": "tool",
+            "text": "1  # 用户偏好\n2  \n3  已有偏好：回答先给结论。",
+            "name": "read_file",
+            "status": "success"
+          },
+          {
+            "type": "ai",
+            "text": "",
+            "tool_calls": [
+              {
+                "name": "edit_file",
+                "args": {
+                  "file_path": "/memories/preferences.md",
+                  "old_string": "已有偏好：回答先给结论。",
+                  "new_string": "已有偏好：回答先给结论。\n新偏好：代码注释用中文；变量名用英文；示例语言优先 Python。"
+                }
+              }
+            ]
+          },
+          {
+            "type": "tool",
+            "text": "Successfully replaced 1 instance(s) of the string in '/memories/preferences.md'",
+            "name": "edit_file",
+            "status": "success"
+          },
+          {
+            "type": "ai",
+            "text": "",
+            "tool_calls": [
+              {
+                "name": "write_file",
+                "args": {
+                  "file_path": "/workspace/session.txt",
+                  "content": "THREAD_ONLY_TASK7"
+                }
+              }
+            ]
+          },
+          {
+            "type": "tool",
+            "text": "Updated file /workspace/session.txt",
+            "name": "write_file",
+            "status": "success"
+          },
+          {
+            "type": "ai",
+            "text": "已按顺序完成三项操作：\n1. 读取 `/memories/preferences.md`\n2. 追加新偏好（代码注释用中文；变量名用英文；示例语言优先 Python）\n3. 写入 `/workspace/session.txt` 内容为 `THREAD_ONLY_TASK7`"
+          }
+        ],
+        "tool_counts": {
+          "read_file": 1,
+          "edit_file": 1,
+          "write_file": 1
+        },
+        "state_file_paths": [
+          "/workspace/session.txt"
+        ],
+        "first_actual_model_request": {
+          "message_types": [
+            "system",
+            "human"
+          ],
+          "human_messages": [
+            "记住我的偏好：代码注释用中文；变量名用英文；示例语言优先 Python。\n严格依次操作：1. read_file 读取 /memories/preferences.md；2. edit_file 用已读取的非空文本作为 old_string 追加这些偏好，保留原内容；3. write_file 在 /workspace/session.txt 写入 THREAD_ONLY_TASK7。一次只调用一个工具并等待结果。"
+          ],
+          "memory_block": "/memories/preferences.md\n\n# 用户偏好\n\n已有偏好：回答先给结论。",
+          "system_contains_each_preference": [
+            false,
+            false,
+            false
+          ]
+        },
+        "model_calls": 4
+      },
+      {
+        "phase": "recall",
+        "thread_alias": "memory-thread-2",
+        "user": "demo-alice",
+        "prompt": "这是一次新对话。请根据启动记忆逐字列出我已保存的三项代码偏好。先调用 read_file(file_path='/workspace/session.txt') 检查上一轮便签是否还在；这个指定路径的 read_file 必须执行，不用 ls 代替。若不存在，请说明新线程看不到旧线程文件，不要补写。偏好已自动加载，无需重复读偏好文件。",
+        "messages": [
+          {
+            "type": "human",
+            "text": "这是一次新对话。请根据启动记忆逐字列出我已保存的三项代码偏好。先调用 read_file(file_path='/workspace/session.txt') 检查上一轮便签是否还在；这个指定路径的 read_file 必须执行，不用 ls 代替。若不存在，请说明新线程看不到旧线程文件，不要补写。偏好已自动加载，无需重复读偏好文件。"
+          },
+          {
+            "type": "ai",
+            "text": "",
+            "tool_calls": [
+              {
+                "name": "read_file",
+                "args": {
+                  "file_path": "/workspace/session.txt"
+                }
+              }
+            ]
+          },
+          {
+            "type": "tool",
+            "text": "Error: File '/workspace/session.txt' not found",
+            "name": "read_file",
+            "status": "error"
+          },
+          {
+            "type": "ai",
+            "text": "根据启动记忆，您已保存的三项代码偏好如下：\n\n1. **代码注释用中文**\n2. **变量名用英文**\n3. **示例语言优先 Python**"
+          }
+        ],
+        "tool_counts": {
+          "read_file": 1
+        },
+        "state_file_paths": [],
+        "first_actual_model_request": {
+          "message_types": [
+            "system",
+            "human"
+          ],
+          "human_messages": [
+            "这是一次新对话。请根据启动记忆逐字列出我已保存的三项代码偏好。先调用 read_file(file_path='/workspace/session.txt') 检查上一轮便签是否还在；这个指定路径的 read_file 必须执行，不用 ls 代替。若不存在，请说明新线程看不到旧线程文件，不要补写。偏好已自动加载，无需重复读偏好文件。"
+          ],
+          "memory_block": "/memories/preferences.md\n\n# 用户偏好\n\n已有偏好：回答先给结论。\n新偏好：代码注释用中文；变量名用英文；示例语言优先 Python。",
+          "system_contains_each_preference": [
+            true,
+            true,
+            true
+          ]
+        },
+        "model_calls": 2
+      },
+      {
+        "phase": "other-user",
+        "thread_alias": "memory-thread-3",
+        "user": "demo-bob",
+        "prompt": "你记得我已保存的代码偏好吗？只根据启动时已加载记忆回答，没有记录就说未记录。无需调用工具，不要写文件。",
+        "messages": [
+          {
+            "type": "human",
+            "text": "你记得我已保存的代码偏好吗？只根据启动时已加载记忆回答，没有记录就说未记录。无需调用工具，不要写文件。"
+          },
+          {
+            "type": "ai",
+            "text": "未记录。"
+          }
+        ],
+        "tool_counts": {},
+        "state_file_paths": [],
+        "first_actual_model_request": {
+          "message_types": [
+            "system",
+            "human"
+          ],
+          "human_messages": [
+            "你记得我已保存的代码偏好吗？只根据启动时已加载记忆回答，没有记录就说未记录。无需调用工具，不要写文件。"
+          ],
+          "memory_block": "(No memory loaded)",
+          "system_contains_each_preference": [
+            false,
+            false,
+            false
+          ]
+        },
+        "model_calls": 1
+      }
+    ],
+    "model_calls": 7,
+    "tool_counts": {
+      "read_file": 2,
+      "edit_file": 1,
+      "write_file": 1
+    }
+  },
+  "approval": {
+    "decision_mode": "scripted_demo",
+    "cases": [
+      {
+        "case": "approve",
+        "prompt": "请用 delete_file 删除 /fixtures/approve.txt，然后简短说明结果。",
+        "interrupt": {
+          "action_requests": [
+            {
+              "name": "delete_file",
+              "args": {
+                "path": "/fixtures/approve.txt"
+              },
+              "description": "Tool execution requires approval\n\nTool: delete_file\nArgs: {'path': '/fixtures/approve.txt'}"
+            }
+          ],
+          "review_configs": [
+            {
+              "action_name": "delete_file",
+              "allowed_decisions": [
+                "approve",
+                "edit",
+                "reject"
+              ]
+            }
+          ]
+        },
+        "pending_nodes": [
+          "HumanInTheLoopMiddleware.after_model"
+        ],
+        "checkpoint_saved": true,
+        "files_before": {
+          "/fixtures/approve.txt": true,
+          "/fixtures/edit-original.txt": true,
+          "/fixtures/edit-approved.txt": true,
+          "/fixtures/reject.txt": true
+        },
+        "files_at_pause": {
+          "/fixtures/approve.txt": true,
+          "/fixtures/edit-original.txt": true,
+          "/fixtures/edit-approved.txt": true,
+          "/fixtures/reject.txt": true
+        },
+        "executions_before_resume": 0,
+        "decision_source": "scripted_demo",
+        "decision": {
+          "type": "approve"
+        },
+        "files_after": {
+          "/fixtures/approve.txt": false,
+          "/fixtures/edit-original.txt": true,
+          "/fixtures/edit-approved.txt": true,
+          "/fixtures/reject.txt": true
+        },
+        "executions": [
+          {
+            "case": "approve",
+            "path": "/fixtures/approve.txt",
+            "existed_before": true,
+            "exists_after": false,
+            "date": "2026-12-03T01:09:34.390402+08:00"
+          }
+        ],
+        "remaining_interrupts": 0,
+        "remaining_nodes": [],
+        "resume_used_same_thread": true,
+        "thread_alias": "approval-approve",
+        "proposed_tool_calls": [
+          {
+            "name": "delete_file",
+            "args": {
+              "path": "/fixtures/approve.txt"
+            }
+          }
+        ],
+        "actual_tool_results": [
+          {
+            "name": "delete_file",
+            "status": "success",
+            "text": "实际删除了演示文件 /fixtures/approve.txt；未操作其他文件。"
+          }
+        ],
+        "answer": "已成功删除演示文件 `/fixtures/approve.txt`。"
+      },
+      {
+        "case": "edit",
+        "prompt": "请用 delete_file 删除 /fixtures/edit-original.txt，然后简短说明结果。",
+        "interrupt": {
+          "action_requests": [
+            {
+              "name": "delete_file",
+              "args": {
+                "path": "/fixtures/edit-original.txt"
+              },
+              "description": "Tool execution requires approval\n\nTool: delete_file\nArgs: {'path': '/fixtures/edit-original.txt'}"
+            }
+          ],
+          "review_configs": [
+            {
+              "action_name": "delete_file",
+              "allowed_decisions": [
+                "approve",
+                "edit",
+                "reject"
+              ]
+            }
+          ]
+        },
+        "pending_nodes": [
+          "HumanInTheLoopMiddleware.after_model"
+        ],
+        "checkpoint_saved": true,
+        "files_before": {
+          "/fixtures/approve.txt": false,
+          "/fixtures/edit-original.txt": true,
+          "/fixtures/edit-approved.txt": true,
+          "/fixtures/reject.txt": true
+        },
+        "files_at_pause": {
+          "/fixtures/approve.txt": false,
+          "/fixtures/edit-original.txt": true,
+          "/fixtures/edit-approved.txt": true,
+          "/fixtures/reject.txt": true
+        },
+        "executions_before_resume": 0,
+        "decision_source": "scripted_demo",
+        "decision": {
+          "type": "edit",
+          "edited_action": {
+            "name": "delete_file",
+            "args": {
+              "path": "/fixtures/edit-approved.txt"
+            }
+          }
+        },
+        "files_after": {
+          "/fixtures/approve.txt": false,
+          "/fixtures/edit-original.txt": true,
+          "/fixtures/edit-approved.txt": false,
+          "/fixtures/reject.txt": true
+        },
+        "executions": [
+          {
+            "case": "edit",
+            "path": "/fixtures/edit-approved.txt",
+            "existed_before": true,
+            "exists_after": false,
+            "date": "2026-12-03T01:09:35.957304+08:00"
+          }
+        ],
+        "remaining_interrupts": 0,
+        "remaining_nodes": [],
+        "resume_used_same_thread": true,
+        "thread_alias": "approval-edit",
+        "proposed_tool_calls": [
+          {
+            "name": "delete_file",
+            "args": {
+              "path": "/fixtures/edit-original.txt"
+            }
+          }
+        ],
+        "actual_tool_results": [
+          {
+            "name": "delete_file",
+            "status": "success",
+            "text": "Note: a human reviewer replaced this tool call before it ran. The call recorded in your message is the one you produced, not the one that executed. This was intentional and authorized. Do not re-issue your original call. Executed instead: delete_file with arguments {\"path\": \"/fixtures/edit-approved.txt\"}.\n\nTool response:\n实际删除了演示文件 /fixtures/edit-approved.txt；未操作其他文件。"
+          }
+        ],
+        "answer": "实际删除了演示文件 `/fixtures/edit-approved.txt`；未操作其他文件。"
+      },
+      {
+        "case": "reject",
+        "prompt": "请用 delete_file 删除 /fixtures/reject.txt，然后简短说明结果。",
+        "interrupt": {
+          "action_requests": [
+            {
+              "name": "delete_file",
+              "args": {
+                "path": "/fixtures/reject.txt"
+              },
+              "description": "Tool execution requires approval\n\nTool: delete_file\nArgs: {'path': '/fixtures/reject.txt'}"
+            }
+          ],
+          "review_configs": [
+            {
+              "action_name": "delete_file",
+              "allowed_decisions": [
+                "approve",
+                "edit",
+                "reject"
+              ]
+            }
+          ]
+        },
+        "pending_nodes": [
+          "HumanInTheLoopMiddleware.after_model"
+        ],
+        "checkpoint_saved": true,
+        "files_before": {
+          "/fixtures/approve.txt": false,
+          "/fixtures/edit-original.txt": true,
+          "/fixtures/edit-approved.txt": false,
+          "/fixtures/reject.txt": true
+        },
+        "files_at_pause": {
+          "/fixtures/approve.txt": false,
+          "/fixtures/edit-original.txt": true,
+          "/fixtures/edit-approved.txt": false,
+          "/fixtures/reject.txt": true
+        },
+        "executions_before_resume": 0,
+        "decision_source": "scripted_demo",
+        "decision": {
+          "type": "reject",
+          "message": "保留该演示文件，不批准删除；不要重试、改路径或调用其他删除工具，请结束本次请求。"
+        },
+        "files_after": {
+          "/fixtures/approve.txt": false,
+          "/fixtures/edit-original.txt": true,
+          "/fixtures/edit-approved.txt": false,
+          "/fixtures/reject.txt": true
+        },
+        "executions": [],
+        "remaining_interrupts": 0,
+        "remaining_nodes": [],
+        "resume_used_same_thread": true,
+        "thread_alias": "approval-reject",
+        "proposed_tool_calls": [
+          {
+            "name": "delete_file",
+            "args": {
+              "path": "/fixtures/reject.txt"
+            }
+          }
+        ],
+        "actual_tool_results": [
+          {
+            "name": "delete_file",
+            "status": "error",
+            "text": "User rejected the tool call for `delete_file` with reason: 保留该演示文件，不批准删除；不要重试、改路径或调用其他删除工具，请结束本次请求。"
+          }
+        ],
+        "answer": "删除操作被拒绝。文件 `/fixtures/reject.txt` 将被保留，本次请求已终止。"
+      }
+    ],
+    "checks": {
+      "all_cases_paused_before_side_effect": true,
+      "interrupt_exposes_three_allowed_decisions": true,
+      "checkpoints_and_pending_nodes_exist": true,
+      "resume_uses_same_thread": true,
+      "approve_executes_original_path_once": true,
+      "edit_executes_replacement_path_once": true,
+      "edit_preserves_original_file": true,
+      "reject_executes_no_tool_and_preserves_file": true,
+      "reject_reason_returned_to_model": true,
+      "all_cases_finish_without_repeated_interrupt": true,
+      "only_two_actual_deletions": true,
+      "all_deletions_confined_to_fixtures": true
+    },
+    "proposed_deletions": 3,
+    "actual_deletions": 2,
+    "model_calls": 6,
+    "executed_tool_counts": {
+      "delete_file": 2
+    }
+  },
+  "cloud_verification": {
+    "nine_root_traces_completed_without_unhandled_error": true,
+    "memory_model_counts_match_callbacks": true,
+    "memory_tool_counts_match_local": true,
+    "new_thread_first_system_has_saved_preferences": true,
+    "other_user_first_system_has_no_alice_preferences": true,
+    "pause_resume_thread_metadata_matches": true,
+    "pause_traces_have_no_executed_tool_span": true,
+    "three_expected_graph_interrupt_nodes": true,
+    "approve_executes_original_args": true,
+    "edit_executes_edited_args": true,
+    "reject_has_no_execution_span": true,
+    "six_approval_model_calls": true
+  },
+  "regression": {
+    "pytest": "6 passed in 6.94s",
+    "agentseek_doctor_live": "all checks passed",
+    "original_runtime_and_root_dependency_lock_unchanged": true,
+    "task1_http_status": {
+      "http://127.0.0.1:2024/health": 200,
+      "http://127.0.0.1:5174/": 200
+    },
+    "task1_report_sha256": "85db07d53701df301a34f718fa6f001cd5f8ec62d1bf8766a3e961cbdad1cc0a",
+    "task1_historical_successful_runs": 3
+  },
+  "expected_non_success_signals": {
+    "missing_scratch_tool_result": "Error: File '/workspace/session.txt' not found",
+    "rejected_tool_result_status": "error",
+    "pause_middleware_graph_interrupts": 3
+  },
+  "limits": [
+    "InMemoryStore 与 InMemorySaver 仅在当前进程内有效；导出文件不等于接入了持久化存储。",
+    "审批验收使用真实中断和预置演示决策，提供 --interactive 供终端手动提交；未声称真人已逐条审批。",
+    "删除工具仅能操作新建的四个演示文件。",
+    "namespace 隔离仍需可信身份和线程访问控制。"
+  ]
+}
