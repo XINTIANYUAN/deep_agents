@@ -1,0 +1,252 @@
+{
+  "data": {
+    "mode": "snapshot",
+    "snapshot_sha256": "761650574a28d3855618c434f73019dc1c3f6d0d1495434e89d14403b257fc4c"
+  },
+  "metrics": {
+    "price_start": "2026-09-08",
+    "price_end": "2026-12-04",
+    "daily_bars": 63,
+    "last_close_usd": 345.87,
+    "last_adjusted_close_usd": 345.87,
+    "adjusted_price_change_pct": 9.46,
+    "daily_return_sample_volatility_annualized_pct": 21.49,
+    "max_drawdown_pct": -4.88,
+    "adjusted_ma20_usd": 351.12,
+    "price_basis": "Yahoo adjusted close for returns, volatility, drawdown and MA20; raw close displayed separately"
+  },
+  "financials": {
+    "period": "FY2026 Q4",
+    "period_end": "2026-09-26",
+    "published": "2026-11-02",
+    "quarter_revenue_usd_billion": 114.5,
+    "revenue_yoy_reported_pct": 12.0,
+    "gross_margin_reported_pct": 47.9,
+    "diluted_eps_usd": 2.1,
+    "eps_yoy_reported_pct": 14.0,
+    "quarter_operating_cashflow_usd_billion": 28.0,
+    "annual_revenue_usd_billion": 479.0,
+    "tariff_refund_gross_margin_approx_percentage_points": 1.0,
+    "tariff_refund_eps_usd": 0.05
+  },
+  "sources": [
+    {
+      "id": "yahoo-prices",
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/AAPL?range=3mo&interval=1d",
+      "fetched_at": "2026-12-06T00:19:04.286798+08:00",
+      "raw_sha256": "ee6614eb0c81347a8195248267ac7f9380ea9834abd7c5b5713bd9a538c1bf4e"
+    },
+    {
+      "id": "apple-fy2026q4",
+      "url": "https://www.apple.com/newsroom/2026/11/apple-reports-fourth-quarter-results/",
+      "fetched_at": "2026-12-06T00:19:04.286798+08:00",
+      "raw_sha256": "0b6118840fd45c4225a56052360cdfbd67838d5c1d13c4eff8516e9677b2febf"
+    }
+  ],
+  "model_calls": {
+    "stock-supervisor": 21,
+    "stock-analyst": 3
+  },
+  "tool_counts": {
+    "write_todos": 6,
+    "read_file": 7,
+    "ls": 2,
+    "task": 1,
+    "write_file": 2
+  },
+  "planning_updates": 5,
+  "quality_rejections": [
+    {
+      "type": "quality_rejection",
+      "name": "task",
+      "issues": [
+        "先 read_file 读取 Skill 和 references/review-rules.md",
+        "先 write_todos 将当前项更新为 in_progress"
+      ]
+    },
+    {
+      "type": "quality_rejection",
+      "name": "write_file",
+      "issues": [
+        "只写定性解释，删除全部数值、年份、金额和比例，也不要将数字改写成中文"
+      ]
+    },
+    {
+      "type": "quality_rejection",
+      "name": "write_file",
+      "issues": [
+        "说明关税退款对毛利率及每股收益的利好影响"
+      ]
+    },
+    {
+      "type": "quality_rejection",
+      "name": "write_todos",
+      "issues": [
+        "pending 项先单独更新为 in_progress，不能直接 completed"
+      ]
+    },
+    {
+      "type": "quality_rejection",
+      "name": "write_todos",
+      "issues": [
+        "pending 项先单独更新为 in_progress，不能直接 completed"
+      ]
+    }
+  ],
+  "checks": {
+    "todos_start_pending": true,
+    "todos_use_in_progress": true,
+    "todos_finish_completed": true,
+    "each_todo_has_in_progress_before_completion": true,
+    "custom_subagent_delegated": true,
+    "subagent_writes_shared_note": true,
+    "skill_loaded_progressively": true,
+    "reference_rules_loaded": true,
+    "source_input_unchanged": true,
+    "report_has_three_sections": true,
+    "analysis_read_back": true,
+    "qualitative_analysis_omits_numeric_values": true,
+    "missing_material_not_called_undisclosed": true,
+    "application_text_quality_gate_passed": true,
+    "refund_effect_explained": true,
+    "no_trade_instructions": true,
+    "sources_and_html_exported": true
+  },
+  "tool_errors": [
+    {
+      "type": "tool_end",
+      "name": "read_file",
+      "status": "error",
+      "text": "Error: File '/inputs/review-rules.md' not found"
+    },
+    {
+      "type": "tool_end",
+      "name": "read_file",
+      "status": "error",
+      "text": "Error: File '/notes/research.md' not found"
+    }
+  ],
+  "planning_timeline": [
+    [
+      {
+        "content": "核验材料与委派",
+        "status": "pending"
+      },
+      {
+        "content": "撰写文字分析",
+        "status": "pending"
+      },
+      {
+        "content": "读回验收",
+        "status": "pending"
+      }
+    ],
+    [
+      {
+        "content": "核验材料与委派",
+        "status": "in_progress"
+      },
+      {
+        "content": "撰写文字分析",
+        "status": "pending"
+      },
+      {
+        "content": "读回验收",
+        "status": "pending"
+      }
+    ],
+    [
+      {
+        "content": "核验材料与委派",
+        "status": "completed"
+      },
+      {
+        "content": "撰写文字分析",
+        "status": "in_progress"
+      },
+      {
+        "content": "读回验收",
+        "status": "pending"
+      }
+    ],
+    [
+      {
+        "content": "核验材料与委派",
+        "status": "completed"
+      },
+      {
+        "content": "撰写文字分析",
+        "status": "completed"
+      },
+      {
+        "content": "读回验收",
+        "status": "in_progress"
+      }
+    ],
+    [
+      {
+        "content": "核验材料与委派",
+        "status": "completed"
+      },
+      {
+        "content": "撰写文字分析",
+        "status": "completed"
+      },
+      {
+        "content": "读回验收",
+        "status": "completed"
+      }
+    ]
+  ],
+  "cloud_verification": {
+    "root_completed_without_unhandled_error": true,
+    "all_spans_ended": true,
+    "llm_counts_match_local_roles": true,
+    "tool_counts_match_local_execution_events": true,
+    "actual_custom_subagent_called": true,
+    "child_reads_evidence_and_writes_shared_note": true,
+    "main_writes_analysis_and_reads_it_back": true,
+    "first_model_has_skill_metadata_not_body": true,
+    "task_returns_single_final_message": true
+  },
+  "regression": {
+    "task1_report_sha256": "85db07d53701df301a34f718fa6f001cd5f8ec62d1bf8766a3e961cbdad1cc0a",
+    "task1_history_successful_runs": 3,
+    "http_status": {
+      "http://127.0.0.1:5174/": 200,
+      "http://127.0.0.1:2024/health": 200,
+      "http://127.0.0.1:5188/": 200,
+      "http://127.0.0.1:5188/report.md": 200,
+      "http://127.0.0.1:5188/evidence.json": 200
+    },
+    "old_runtime_and_root_dependencies_unchanged": true,
+    "pytest": "21 passed; includes original 6 tests",
+    "doctor_live": "all checks passed"
+  },
+  "artifacts": {
+    "screenshot": "demo-dashboard.png",
+    "report": "research-report.md",
+    "release_demo_zip": "task8-demo-v1.8.zip",
+    "zip_sha256": "27108f89047f72d0e6c36aae5f9f3e82076ff2485584e0c34dcacd7797e19a21",
+    "snapshot_sha256": "761650574a28d3855618c434f73019dc1c3f6d0d1495434e89d14403b257fc4c"
+  },
+  "data_source_probes": [
+    {
+      "provider": "SEC companyfacts",
+      "result": "HTTP 403, not used"
+    },
+    {
+      "provider": "Stooq",
+      "result": "HTTP 200 browser verification HTML, not used"
+    },
+    {
+      "provider": "Yahoo chart and Apple newsroom",
+      "result": "HTTP 200; parsed and validated"
+    }
+  ],
+  "review_notes": [
+    "文字中的较高、稳健、较大是定性归纳，未通过同行基准证成。",
+    "文字规则属于已知问题检查，不能证明全部研究判断正确。",
+    "完整采集已单独实测，Agent 完整链路使用带日期的快照。"
+  ]
+}

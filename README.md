@@ -72,6 +72,17 @@
 | [验收日志](docs/task7/acceptance-log.md) | 两轮对话、隔离对照及三种审批决策的实测记录 |
 | [实验结果](docs/task7/experiment-results.json) | 记忆、审批和 Trace 核对的结构化结论 |
 
+## Task8 综合项目：股票研究助手
+
+| 入口 | 内容 |
+| --- | --- |
+| [项目 README 与运行方法](examples/task8/README.md) | AAPL 研究流程、数据模式、输出和能力组合 |
+| [学习笔记](docs/task8/learning-notes.md) | 操作步骤、数据口径、踩坑与实测验收 |
+| [学习心得](docs/task8/learning-reflections.md) | 从课程机制走向完整项目的体会 |
+| [课程反馈](docs/task8/course-feedback.md) | 对综合项目与加餐内容的建议 |
+| [结营 Demo](docs/task8/demo.md) | 演示步骤、截图和验收入口 |
+| [实测报告](docs/task8/research-report.md) | 确定性指标表与 Agent 原始文字分析 |
+
 ## 本地运行
 
 先按[学习笔记](docs/task1/learning-notes.md)配置 Python、Node.js、uv 和 `.env`。然后在项目根目录执行：

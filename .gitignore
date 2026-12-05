@@ -30,3 +30,6 @@ frontend/dist/
 
 # Task7 memory, checkpoints and approval experiment data
 .task7-runs/
+
+# Task8 stock research workspaces and raw evidence
+.task8-runs/
