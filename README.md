@@ -2,6 +2,8 @@
 
 这是用 AgentSeek 的 `deepagents/research` 模板搭建的 Task1 项目。后端运行 DeepAgents 研究图，网页展示待办、Tavily 搜索和带引用的 Markdown 报告。
 
+**结营入口：[Task1–Task8 中文结营总结](docs/graduation-summary.md)**，集中查看完成情况、验收结果、踩坑心得与 Task8 项目演示。
+
 ## Task1 学习资料
 
 | 文档 | 内容 |
